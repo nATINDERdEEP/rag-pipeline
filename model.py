@@ -13,3 +13,17 @@ def load_text_file(path):
         content = file.read()
         return content
 
+# Step 2 - load_text_directory
+import os
+
+def load_text_directory(directory):
+    contents = []
+
+    for filename in sorted(os.listdir(directory)):
+        path = os.path.join(directory, filename)
+
+        if filename.endswith(".txt") and os.path.isfile(path):
+            contents.append(load_text_file(path))
+
+    return contents
+
