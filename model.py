@@ -27,3 +27,34 @@ def load_text_directory(directory):
 
     return contents
 
+# Step 3 - extract_text_from_html
+from html.parser import HTMLParser
+
+
+def extract_text_from_html(html):
+
+    class TextExtractor(HTMLParser):
+
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.parts = []
+            self.skip_tag = None
+
+        def handle_starttag(self, tag, attrs):
+            if tag in ("script", "style"):
+                self.skip_tag = tag
+
+        def handle_endtag(self, tag):
+            if tag == self.skip_tag:
+                self.skip_tag = None
+
+        def handle_data(self, data):
+            if self.skip_tag is None:
+                self.parts.append(data)
+
+    parser = TextExtractor()
+    parser.feed(html)
+    parser.close()
+
+    return "".join(parser.parts)
+
